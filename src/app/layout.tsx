@@ -20,7 +20,7 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "StoreKo",
+  title: "StoreRim",
   description: "Store for digital products",
 };
 

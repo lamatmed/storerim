@@ -8,9 +8,10 @@ import ProductCard from "./ProductCard";
 export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const [id] = params.slug.split("--");
+  const resolvedParams = await params;
+  const [id] = resolvedParams.slug.split("--");
   const product = await getProductById(id);
 
   return {
@@ -19,9 +20,10 @@ export async function generateMetadata({
   };
 }
 
-async function Page({ params }: { params: { slug: string } }) {
+async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const user = await stackServerApp.getUser();
-  const [id] = params.slug.split("--");
+  const resolvedParams = await params;
+  const [id] = resolvedParams.slug.split("--");
   const product = await getProductById(id);
 
   if (!product) throw new Error("Product not found");

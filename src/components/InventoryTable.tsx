@@ -325,7 +325,7 @@ export default function InventoryTable({ products }: InventoryTableProps) {
                         </TableCell>
                         <TableCell className="text-xs text-blue-700 break-all whitespace-normal max-w-xs">
                           {product.downloadUrl || "No URL"}
-                        </TableCell>{" "}
+                        </TableCell>
                         <TableCell className="text-right">
                           <div
                             className="flex items-center justify-end gap-2"

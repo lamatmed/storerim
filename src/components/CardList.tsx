@@ -156,7 +156,8 @@ export default function CardList({ products }: CardListProps) {
         </div>
 
         {/* Products Grid/List */}
-        {filteredProducts && filteredProducts.length > 0 ? (
+        {products?.userProducts && products.userProducts.length > 0 ? (
+          filteredProducts && filteredProducts.length > 0 ? (
           <div
             className={
               viewMode === "grid"
@@ -247,27 +248,41 @@ export default function CardList({ products }: CardListProps) {
               </Card>
             ))}
           </div>
+          ) : (
+            // No products match current filters
+            <div className="text-center py-16">
+              <div className="bg-gray-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
+                <ShoppingCart className="h-10 w-10 text-gray-400" />
+              </div>
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                No products found
+              </h3>
+              <p className="text-gray-500 mb-6">
+                Try adjusting your search or filter criteria
+              </p>
+              <Button
+                onClick={() => {
+                  setSearchTerm("");
+                  setSelectedCategory("all");
+                }}
+                variant="outline"
+              >
+                Clear filters
+              </Button>
+            </div>
+          )
         ) : (
-          // Empty State
+          // No products in database
           <div className="text-center py-16">
             <div className="bg-gray-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
               <ShoppingCart className="h-10 w-10 text-gray-400" />
             </div>
             <h3 className="text-xl font-semibold text-gray-900 mb-2">
-              No products found
+              No products available
             </h3>
             <p className="text-gray-500 mb-6">
-              Try adjusting your search or filter criteria
+              There are currently no products in the database.
             </p>
-            <Button
-              onClick={() => {
-                setSearchTerm("");
-                setSelectedCategory("all");
-              }}
-              variant="outline"
-            >
-              Clear filters
-            </Button>
           </div>
         )}
       </div>

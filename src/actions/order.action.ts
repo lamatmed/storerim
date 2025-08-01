@@ -95,8 +95,6 @@ export async function getOrders() {
       },
     });
 
-    revalidatePath("/orders");
-
     return { success: true, orders, isAdmin };
   } catch (error) {
     console.error("Error fetching orders:", error);

@@ -23,10 +23,10 @@ export async function getProducts(searchTerm?: string) {
       where: whereClause,
     });
 
-    revalidatePath("/");
     return { success: true, userProducts };
   } catch (error) {
     console.log("Error in getProducts", error);
+    return { success: false, userProducts: [] };
   }
 }
 

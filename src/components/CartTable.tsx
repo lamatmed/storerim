@@ -183,7 +183,7 @@ export default function CartTable({ cartItems }: CartTableProps) {
                           <div className="w-16 h-16 rounded-lg overflow-hidden border ">
                             <img
                               src={
-                                product.imageUrl ?? "/placeholder-product.jpg"
+                                product.imageUrl || "/placeholder-product.jpg"
                               }
                               alt={product.name}
                               className="w-full h-full object-cover"

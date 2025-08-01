@@ -63,7 +63,6 @@ export async function getCartItems() {
         },
       });
   
-      revalidatePath("/cart");
       return cartItems;
     } catch (error) {
       console.error("Error fetching cart items:", error);
